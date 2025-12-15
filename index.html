@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        .vh-10 {
+            height: 10vh;
+        }
+
+        .vh-90 {
+            height: 90vh;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="container-fluid bg-light border-bottom">
+        <div class="container py-3">
+            <div class="row align-items-center g-3">
+
+                <!-- Title -->
+                <div class="col-12 col-md-3 text-center text-md-start">
+                    <h2 class="m-0 fw-bold">Multiplication Table</h2>
+                </div>
+
+                <!-- Inputs -->
+                <div class="col-12 col-md-9">
+                    <div class="d-flex flex-wrap align-items-end gap-3 justify-content-center justify-content-md-end">
+
+                        <div>
+                            <label class="form-label mb-1">Of</label>
+                            <input type="number" id="of" class="form-control" placeholder="Number">
+                        </div>
+
+                        <span class="fw-semibold mb-2">OR</span>
+
+                        <div>
+                            <label class="form-label mb-1">From</label>
+                            <input type="number" class="form-control" placeholder="Start" id="from">
+                        </div>
+
+                        <div>
+                            <label class="form-label mb-1">To</label>
+                            <input type="number" class="form-control" placeholder="End" id="to">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container vh-90">
+        <div class="container-fluid">
+            <!-- <div class="row">
+                <div class="col-12 col-md-6 col-lg-4"> -->
+                    <div class="row" id="Arena">
+
+                    </div>
+                </div>
+            <!-- </div>
+        </div> -->
+    </div>
+    <script>
+        let body = document.querySelector("body");
+        let of = document.querySelector("#of");
+        let to = document.querySelector("#to");
+        let from = document.querySelector("#from");
+        let arena = document.querySelector("#Arena");
+        let ofValue;
+        let toValue;
+        let fromValue;
+
+        of.addEventListener("change", () => {
+            ofValue = of.value.trim();
+            if (ofValue !== "" && !isNaN(ofValue)) {
+                singleT(Number(ofValue));
+            }
+        })
+        function singleT(num) {
+            arena.innerHTML = "";
+            let div = document.createElement("div");
+            div.classList.add("col-4", "text-center");
+            let div2 = document.createElement("div");
+            div2.classList.add("col-4", "text-center");
+            let div3 = document.createElement("div");
+            div3.classList.add("col-4", "text-center");
+            for (let i = 1; i < 11; i++) {
+                // value
+                let p = document.createElement("p");
+                p.innerText = num;
+
+                div.append(p);
+                arena.append(div);
+
+                // 
+                let p2 = document.createElement("p");
+                p2.innerText = i;
+
+                div2.append(p2);
+                arena.append(div2);
+
+                // 
+                let p3 = document.createElement("p");
+                p3.innerText = num * i;
+
+                div3.append(p3);
+                arena.append(div3);
+            }
+        }
+        to.addEventListener("input", tables);
+        from.addEventListener("input", tables);
+
+        function tables() {
+            toValue = to.value.trim();
+            fromValue = from.value.trim();
+
+            if (toValue == "" && fromValue == "")
+                return;
+
+            const start = fromValue;
+            const end = toValue;
+
+            if (start > end)
+                return;
+            multiTable(start, end);
+        }
+        function multiTable(start, end) {
+            arena.innerText = "";
+            for (let i = start; i <= end; i++) {
+                let col = document.createElement("div");
+                col.classList.add("col-12", "col-md-6", "col-lg-4")
+                let row = document.createElement("div");
+                row.classList.add("row")
+
+                let div = document.createElement("div");
+                div.classList.add("col-4", "text-center");
+                let div2 = document.createElement("div");
+                div2.classList.add("col-4", "text-center");
+                let div3 = document.createElement("div");
+                div3.classList.add("col-4", "text-center");
+                for (let j = 1; j < 11; j++) {
+                    // value
+                    let p = document.createElement("p");
+                    p.innerText = i;
+                    div.append(p);
+                   
+
+                    // 
+                    let p2 = document.createElement("p");
+                    p2.innerText = j;
+
+                    div2.append(p2);
+                    
+
+                    // 
+                    let p3 = document.createElement("p");
+                    p3.innerText = i * j;
+
+                    div3.append(p3);
+                    row.append(div,div2,div3)
+                    col.append(row);
+                    arena.append(col);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
